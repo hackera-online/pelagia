@@ -1,0 +1,87 @@
+-- PELAGIA: структура на базата (Cloudflare D1). Безопасно е да се изпълни повторно.
+CREATE TABLE IF NOT EXISTS products (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  slug TEXT NOT NULL DEFAULT 'item',
+  g TEXT NOT NULL DEFAULT 'w',
+  c TEXT NOT NULL DEFAULT 'bag',
+  line TEXT NOT NULL DEFAULT 'archive',
+  tone TEXT NOT NULL DEFAULT '#d9cfc4',
+  sz TEXT NOT NULL DEFAULT '',
+  price REAL NOT NULL DEFAULT 0,
+  old REAL NOT NULL DEFAULT 0,
+  tags TEXT NOT NULL DEFAULT '[]',
+  name_en TEXT NOT NULL DEFAULT '', name_bg TEXT NOT NULL DEFAULT '',
+  color_en TEXT NOT NULL DEFAULT '', color_bg TEXT NOT NULL DEFAULT '',
+  desc_en TEXT NOT NULL DEFAULT '', desc_bg TEXT NOT NULL DEFAULT '',
+  images TEXT NOT NULL DEFAULT '[]',
+  stock TEXT,
+  hidden INTEGER NOT NULL DEFAULT 0,
+  sort INTEGER NOT NULL DEFAULT 0,
+  created_at INTEGER NOT NULL DEFAULT 0,
+  updated_at INTEGER NOT NULL DEFAULT 0
+);
+CREATE TABLE IF NOT EXISTS orders (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  number TEXT NOT NULL DEFAULT '',
+  status TEXT NOT NULL DEFAULT 'new',
+  lang TEXT NOT NULL DEFAULT 'bg',
+  name TEXT, phone TEXT, email TEXT, city TEXT, address TEXT, note TEXT,
+  payment TEXT NOT NULL DEFAULT 'cod',
+  subtotal REAL NOT NULL DEFAULT 0, shipping REAL NOT NULL DEFAULT 0, total REAL NOT NULL DEFAULT 0,
+  items TEXT NOT NULL DEFAULT '[]',
+  staff_note TEXT NOT NULL DEFAULT '',
+  created_at INTEGER NOT NULL, updated_at INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_orders_status ON orders(status, created_at);
+CREATE TABLE IF NOT EXISTS chats (
+  id TEXT PRIMARY KEY,
+  name TEXT NOT NULL DEFAULT '',
+  lang TEXT NOT NULL DEFAULT 'bg',
+  page TEXT NOT NULL DEFAULT '',
+  status TEXT NOT NULL DEFAULT 'open',
+  unread INTEGER NOT NULL DEFAULT 0,
+  last_staff_at INTEGER NOT NULL DEFAULT 0,
+  last_notify_at INTEGER NOT NULL DEFAULT 0,
+  created_at INTEGER NOT NULL, last_at INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_chats_last ON chats(last_at);
+CREATE TABLE IF NOT EXISTS chat_msgs (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  chat_id TEXT NOT NULL,
+  role TEXT NOT NULL,
+  author TEXT NOT NULL DEFAULT '',
+  text TEXT NOT NULL,
+  created_at INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_msgs_chat ON chat_msgs(chat_id, id);
+CREATE TABLE IF NOT EXISTS inquiries (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  type TEXT NOT NULL,
+  data TEXT NOT NULL DEFAULT '{}',
+  lang TEXT NOT NULL DEFAULT 'bg',
+  status TEXT NOT NULL DEFAULT 'new',
+  note TEXT NOT NULL DEFAULT '',
+  created_at INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_inq ON inquiries(type, status, created_at);
+CREATE TABLE IF NOT EXISTS pages (
+  lang TEXT NOT NULL, slug TEXT NOT NULL,
+  title TEXT NOT NULL DEFAULT '', description TEXT NOT NULL DEFAULT '',
+  html TEXT NOT NULL DEFAULT '',
+  updated_at INTEGER NOT NULL DEFAULT 0, updated_by TEXT NOT NULL DEFAULT '',
+  PRIMARY KEY (lang, slug)
+);
+CREATE TABLE IF NOT EXISTS settings (key TEXT PRIMARY KEY, value TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS users (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  username TEXT NOT NULL UNIQUE,
+  name TEXT NOT NULL DEFAULT '',
+  role TEXT NOT NULL DEFAULT 'staff',
+  salt TEXT NOT NULL, hash TEXT NOT NULL,
+  active INTEGER NOT NULL DEFAULT 1,
+  created_at INTEGER NOT NULL, last_login INTEGER NOT NULL DEFAULT 0
+);
+CREATE TABLE IF NOT EXISTS sessions (
+  token_hash TEXT PRIMARY KEY, user_id INTEGER NOT NULL, expires_at INTEGER NOT NULL
+);
+CREATE TABLE IF NOT EXISTS ratelimit (k TEXT PRIMARY KEY, n INTEGER NOT NULL, exp INTEGER NOT NULL);

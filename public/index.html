@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PELAGIA | Stage &amp; Couture</title>
+<meta name="description" content="PELAGIA: luxury fashion, bags, shoes and accessories. Choose your language / Изберете език.">
+<link rel="canonical" href="https://pelagia.example/">
+<link rel="alternate" hreflang="en" href="https://pelagia.example/en/index.html">
+<link rel="alternate" hreflang="bg" href="https://pelagia.example/bg/index.html">
+<link rel="alternate" hreflang="x-default" href="https://pelagia.example/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="PELAGIA">
+<meta property="og:title" content="PELAGIA | Stage &amp; Couture"><meta property="og:url" content="https://pelagia.example/">
+<meta property="og:image" content="https://pelagia.example/assets/img/og-default.png">
+<meta name="theme-color" content="#10110E">
+<link rel="icon" type="image/png" href="/assets/img/favicon.png">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<script>
+/* Връща посетителя на избрания от него език; за търсачките остава езиковият избор */
+(function () {
+  try {
+    var l = localStorage.getItem("lang");
+    if (l === "bg" || l === "en") location.replace("/" + l + "/index.html");
+  } catch (e) {}
+})();
+</script>
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#10110E;color:#CFB53B;font:15px/1.6 Arial,sans-serif;letter-spacing:.08em;text-align:center}h1{font:400 34px/1 Georgia,serif;letter-spacing:.2em;margin:14px 0 4px}p{margin:0 0 26px;color:#F1ECE0;font-size:11px;letter-spacing:.3em}a{color:inherit;margin:0 14px;padding:10px 4px;border-bottom:1px solid #CFB53B}img{height:60px}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "PELAGIA", "url": "https://pelagia.example/", "logo": "https://pelagia.example/assets/img/icon-512.png"}</script>
+</head>
+<body><div><img src="/assets/img/crown.png" alt=""><h1>PELAGIA</h1><p>STAGE &amp; COUTURE</p><a href="/en/index.html" hreflang="en" lang="en">English</a><a href="/bg/index.html" hreflang="bg" lang="bg">Български</a></div></body>
+</html>

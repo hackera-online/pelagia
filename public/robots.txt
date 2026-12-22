@@ -1,0 +1,12 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /api/
+Disallow: /en/product.html
+Disallow: /bg/product.html
+Disallow: /en/account.html
+Disallow: /bg/account.html
+Disallow: /en/cookie-settings.html
+Disallow: /bg/cookie-settings.html
+
+Sitemap: https://pelagia.example/sitemap.xml
