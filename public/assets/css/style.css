@@ -405,3 +405,5 @@ a.fv-add{display:inline-block}
 .seo-note{display:none}
 .foot-bottom .credit{color:var(--gold);text-decoration:underline;text-underline-offset:3px}
 .foot-bottom .credit:hover{text-decoration:none}
+section.hero{position:relative;isolation:isolate;overflow:hidden}
+.hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1}

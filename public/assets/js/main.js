@@ -668,3 +668,9 @@
     };
   }
 })();
+
+document.addEventListener('click', function (e) {
+  if (!e.target.closest('#heroPause')) return;
+  var v = document.querySelector('.hero-video');
+  if (v) { v.paused ? v.play() : v.pause(); }
+});
